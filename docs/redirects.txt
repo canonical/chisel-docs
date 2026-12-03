@@ -5,8 +5,9 @@
 # must be a file that _does exist_ in the source.
 
 # All CLI command pages combined into a single page
-"reference/cmd/cut.md" "reference/cmd/index.md"
-"reference/cmd/find.md" "reference/cmd/index.md"
-"reference/cmd/info.md" "reference/cmd/index.md"
-"reference/cmd/version.md" "reference/cmd/index.md"
-"reference/cmd/help.md" "reference/cmd/index.md"
+"reference/cmd/index.md" "reference/commands.md"
+"reference/cmd/cut.md" "reference/commands.md"
+"reference/cmd/find.md" "reference/commands.md"
+"reference/cmd/info.md" "reference/commands.md"
+"reference/cmd/version.md" "reference/commands.md"
+"reference/cmd/help.md" "reference/commands.md"

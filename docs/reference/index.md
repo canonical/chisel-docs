@@ -15,7 +15,7 @@ The `chisel` command has several subcommands.
 ```{toctree}
 :maxdepth: 1
 
-cmd/index
+commands
 ```
 
 ## Package slices

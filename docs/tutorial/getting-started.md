@@ -56,7 +56,7 @@ mkdir rootfs
 Finally, use the {{cut_cmd}} to install the `hello_bins` slice from the `ubuntu-24.04`
 _chisel-release_:
 
-```{include} /reference/cmd/index.md
+```{include} /reference/commands.md
   :start-after: "<!-- Start: hello_bins installation -->"
   :end-before:  "<!-- End: hello_bins installation -->"
 ```
@@ -143,7 +143,7 @@ Hello, world!
 
 ## Next steps
 
-See what other [](/reference/cmd/index) are there, and have a look at
+See what other [](/reference/commands) are there, and have a look at
 the {ref}`how_to_guides` for learning about other typical
 Chisel operations.
 
