@@ -13,14 +13,6 @@ Chisel uses subcommands, and is invoked using `chisel <command>`.
 Subcommands are keywords that invoke a new set of options and features, and each
 Chisel subcommand has its own set of flags.
 
-Here’s the list of all Chisel subcommands:
-
-- {ref}`cut_command_reference`
-- {ref}`find_command_reference`
-- {ref}`info_command_reference`
-- {ref}`version_command_reference`
-- {ref}`help_command_reference`
-
 (cut_command_reference)=
 
 ## cut
