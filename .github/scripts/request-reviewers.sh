@@ -26,7 +26,6 @@ reason=${reason//$'\r'/ }
 author=$(gh api "repos/$repo/pulls/$pr" --jq '.user.login | ascii_downcase')
 md=$(gh api --paginate "repos/$repo/pulls/$pr/files" \
   --jq '.[] | select(.filename | endswith(".md")) | [(.filename | @base64), .status, .additions, .deletions] | @tsv')
-requested=$(gh api "repos/$repo/pulls/$pr" --jq '.requested_reviewers[].login | ascii_downcase')
 reviewed=$(gh api --paginate "repos/$repo/pulls/$pr/reviews" --jq '.[].user.login | ascii_downcase')
 
 md_count=0
@@ -48,25 +47,17 @@ if ((total_changed_lines >= 20)); then
   has_deterministic_significance=1
 fi
 
-if [[ $mode == gate ]]; then
-  if ((md_count > 0 && !has_deterministic_significance)); then
-    : "${DEFAULT_BRANCH:?DEFAULT_BRANCH must be set in gate mode}"
-    gh api --method POST "repos/$repo/actions/workflows/review-requirements.lock.yml/dispatches" \
-      -f "ref=$DEFAULT_BRANCH" \
-      -f "inputs[item_number]=$pr"
-    {
-      echo "## Review requirements for #$pr"
-      echo "- Changed Markdown files: ${file_summary[*]}"
-      echo "- AI semantic review: dispatched (existing Markdown files only, fewer than 20 changed lines total)."
-    } >>"$GITHUB_STEP_SUMMARY"
-    exit 0
-  elif ((has_deterministic_significance)); then
-    classification=significant
-    reason="A Markdown file is new, renamed, deleted, or the total additions and deletions across changed Markdown files is 20 or more ($total_changed_lines lines)."
-  else
-    classification=not-significant
-    reason="No Markdown files changed."
-  fi
+if [[ $mode == gate ]] && ((md_count > 0 && !has_deterministic_significance)); then
+  : "${DEFAULT_BRANCH:?DEFAULT_BRANCH must be set in gate mode}"
+  gh api --method POST "repos/$repo/actions/workflows/review-requirements.lock.yml/dispatches" \
+    -f "ref=$DEFAULT_BRANCH" \
+    -f "inputs[item_number]=$pr"
+  {
+    echo "## Review requirements for #$pr"
+    echo "- Changed Markdown files: ${file_summary[*]}"
+    echo "- AI semantic review: dispatched (existing Markdown files only, fewer than 20 changed lines total)."
+  } >>"$GITHUB_STEP_SUMMARY"
+  exit 0
 fi
 
 if ((md_count == 0)); then
@@ -98,7 +89,7 @@ fi
 
 new=()
 for target in "${targets[@]}"; do
-  if ! contains_line "$target" "$requested" && ! contains_line "$target" "$reviewed"; then
+  if ! contains_line "$target" "$reviewed"; then
     new+=("$target")
   fi
 done
@@ -129,7 +120,6 @@ fi
     echo "  - none"
   fi
   echo "- Target reviewers: ${targets[*]}"
-  echo "- Already requested: ${requested//$'\n'/, }"
   echo "- Already reviewed: ${reviewed//$'\n'/, }"
   if [[ $mode == gate ]]; then
     echo "- New requests applied: ${new[*]:-none}"
