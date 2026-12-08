@@ -24,6 +24,7 @@ tools:
 safe-outputs:
   add-reviewer:
     allowed-reviewers: [asanvaq, cjdcordeiro, upils]
+    target: "${{ inputs.item_number }}"
 ---
 
 # Pull Request Review Requirements
