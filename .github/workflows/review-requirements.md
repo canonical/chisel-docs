@@ -16,11 +16,10 @@ permissions:
   models: read
 
 tools:
-  bash:
-    - "bash .github/scripts/request-reviewers.sh:*"
-    - "gh api:*"
-    - "safeoutputs:*"
-  cli-proxy: true
+  bash: false
+  cli-proxy: false
+  github:
+    toolsets: [pull_requests]
 
 safe-outputs:
   add-reviewer:
@@ -40,11 +39,18 @@ change meaning, instructions, sections, or page structure. Typos, formatting,
 link fixes, and wording tweaks are `not-significant`. If the pull request
 cannot be inspected, report the task as incomplete rather than a no-op.
 
-Pass the PR number, classification, and a brief diff-based reason to
-`.github/scripts/request-reviewers.sh`. Run the command directly, without
-adding pipes, redirections, or other commands, because those require separate
-approval in this non-interactive workflow:
+Get the PR author and submitted reviews using the GitHub tools. Select two
+reviewers for a significant change and one for a not-significant change.
 
-```bash
-bash .github/scripts/request-reviewers.sh "${{ github.event.inputs.item_number }}" significant "Adds an installation procedure."
-```
+Select reviewers as follows:
+
+- If the author is `asanvaq`, select `cjdcordeiro` for one reviewer, or
+  `cjdcordeiro` and `upils` for two.
+- Otherwise, select `asanvaq` for one reviewer, or `asanvaq` and
+  `cjdcordeiro` for two.
+
+Skip selected reviewers who have already submitted a review. Use the
+`add_reviewer` safe output with the PR number and any remaining reviewers.
+If all selected reviewers have already reviewed, use `noop` to explain why
+no request was needed. If required information is unavailable, report the
+task as incomplete rather than guessing.
