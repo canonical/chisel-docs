@@ -291,7 +291,7 @@ There are **three approaches** when designing slices: "grouping by type of conte
     There is one slices file per package!
     ```
 
-    Slices files live in the `slices/` directory of the
+    Slice files live in the `slices/` directory of the
     {{chisel_releases_repo}}. Fork and clone this repo, creating a new
     branch for the packages you are slicing.
 
@@ -433,7 +433,7 @@ There are **three approaches** when designing slices: "grouping by type of conte
     assume certain packages (like `coreutils`) are installed.
     ```
 
-- [ ] 2.8 **Format your slices files**
+- [ ] 2.8 **Format your slice files**
 
     Every slices file will be checked with linters.
 
@@ -596,10 +596,10 @@ specific function. Examples:
 
 - [ ] 3.3 **Contribute!**
 
-    New slices files are welcome! Please contribute your new slices to the
+    New slice files are welcome! Please contribute your new slices to the
     {{chisel_releases_repo}}. See the [contributing guide](https://github.com/canonical/chisel-releases/blob/main/CONTRIBUTING.md).
 
-    If proposing changes to multiple slices files, only group them
+    If proposing changes to multiple slice files, only group them
     into the same PR if they are related to the same scope (e.g. *you're slicing
     an application and all its dependencies, in the same PR*).
 

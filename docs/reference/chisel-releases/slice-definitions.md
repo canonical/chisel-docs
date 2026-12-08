@@ -19,7 +19,7 @@ These are YAML files, named after the package name.
 
 ## Location
 
-The slices files are located in the `slices/` directory of
+The slice files are located in the `slices/` directory of
 {ref}`chisel-releases_ref`. And the slices for a given package `hello` are defined in
 `slices/hello.yaml`.
 
@@ -674,7 +674,7 @@ slices:
 
 ## Example
 
-The slices files can be found in the {{chisel_releases_repo}}, or
+The slice files can be found in the {{chisel_releases_repo}}, or
 inspected via the {{info_cmd}}. Here is a short example of the `hello` slices
 file:
 

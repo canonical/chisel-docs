@@ -9,10 +9,10 @@ myst:
 # chisel-releases
 
 Chisel uses **package slices files** to define the slices of packages.
-Slices files are YAML files, and there is one per package and per Ubuntu release, named
+Slice files are YAML files, and there is one per package and per Ubuntu release, named
 after the package name.
 
-For a given Ubuntu release, the collection of slices files plus a configuration file
+For a given Ubuntu release, the collection of slice files plus a configuration file
 named `chisel.yaml` form what is called a _chisel-release_.
 
 The {{chisel_releases_repo}} contains a number of branches for various
