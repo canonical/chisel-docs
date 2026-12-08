@@ -4,3 +4,6 @@
   padding: 25px 32px;
   clip-path: polygon(0% 0%, 88% 0%, 100% 50%, 88% 100%, 0% 100%);
 }
+
+body[data-theme="light"] { color-scheme: light; }
+body[data-theme="dark"]  { color-scheme: dark; }
