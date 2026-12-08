@@ -41,7 +41,9 @@ link fixes, and wording tweaks are `not-significant`. If the pull request
 cannot be inspected, report the task as incomplete rather than a no-op.
 
 Pass the PR number, classification, and a brief diff-based reason to
-`.github/scripts/request-reviewers.sh`:
+`.github/scripts/request-reviewers.sh`. Run the command directly, without
+adding pipes, redirections, or other commands, because those require separate
+approval in this non-interactive workflow:
 
 ```bash
 bash .github/scripts/request-reviewers.sh "${{ github.event.inputs.item_number }}" significant "Adds an installation procedure."
