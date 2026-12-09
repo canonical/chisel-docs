@@ -32,4 +32,4 @@ cut_cmd: "{ref}`cut command <cut_command_reference>`"
 find_cmd: "{ref}`find command <find_command_reference>`"
 info_cmd: "{ref}`info command <info_command_reference>`"
 mutation_scripts: |
-  {ref}`mutation scripts <slice_definitions_format_slices_mutate>`
+  {ref}`mutation scripts <package_slices_file_format_slices_mutate>`
