@@ -22,9 +22,59 @@ tools:
     toolsets: [pull_requests]
 
 safe-outputs:
-  add-reviewer:
-    allowed-reviewers: [asanvaq, cjdcordeiro, upils]
-    target: "${{ inputs.item_number }}"
+  jobs:
+    classify-review:
+      description: Submit the Markdown change classification and reason
+      runs-on: ubuntu-latest
+      if: needs.agent.result == 'success' && needs.detection.result == 'success' && needs.detection.outputs.detection_success == 'true'
+      permissions:
+        contents: read
+        pull-requests: write
+      inputs:
+        classification:
+          description: Whether the changes are significant
+          required: true
+          type: choice
+          options: [significant, not-significant]
+        reason:
+          description: Brief reason based on the Markdown diff
+          required: true
+          type: string
+      steps:
+        - name: Check out trusted reviewer script
+          uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+          with:
+            ref: ${{ github.event.repository.default_branch }}
+            persist-credentials: false
+        - name: Validate classification and request reviewers
+          env:
+            GH_TOKEN: ${{ github.token }}
+            PR_NUMBER: ${{ inputs.item_number }}
+          run: |
+            set -euo pipefail
+            classification=$(jq -er '[.items[] | select(.type == "classify_review")] |
+              if length == 1 then .[0].classification else error("Expected exactly one classification result") end' "$GH_AW_AGENT_OUTPUT")
+            reason=$(jq -er '[.items[] | select(.type == "classify_review")] |
+              if length == 1 and (.[0].reason | type == "string")
+              then .[0].reason else error("Expected exactly one classification result with a text reason") end' "$GH_AW_AGENT_OUTPUT")
+            bash .github/scripts/request-reviewers.sh "$PR_NUMBER" "$classification" "$reason"
+
+jobs:
+  verify-classification:
+    needs: [agent, detection, classify_review]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Require a successful classification
+        env:
+          CLASSIFICATION_JOB_RESULT: ${{ needs.classify_review.result }}
+        run: |
+          if [[ "$CLASSIFICATION_JOB_RESULT" != success ]]; then
+            echo "The AI classification was missing, rejected, or could not be applied." >&2
+            exit 1
+          fi
+
 ---
 
 # Pull Request Review Requirements
@@ -40,18 +90,7 @@ change meaning, instructions, sections, or page structure. Typos, formatting,
 link fixes, and wording tweaks are `not-significant`. If the pull request
 cannot be inspected, report the task as incomplete rather than a no-op.
 
-Get the PR author and submitted reviews using the GitHub tools. Select two
-reviewers for a significant change and one for a not-significant change.
-
-Select reviewers as follows:
-
-- If the author is `asanvaq`, select `cjdcordeiro` for one reviewer, or
-  `cjdcordeiro` and `upils` for two.
-- Otherwise, select `asanvaq` for one reviewer, or `asanvaq` and
-  `cjdcordeiro` for two.
-
-Skip selected reviewers who have already submitted a review. Use the
-`add_reviewer` safe output with the PR number and any remaining reviewers.
-If all selected reviewers have already reviewed, use `noop` to explain why
-no request was needed. If required information is unavailable, report the
-task as incomplete rather than guessing.
+Use the `classify_review` safe output exactly once with the classification
+and a brief diff-based reason. A separate job validates the result and
+selects reviewers. Do not select or request reviewers yourself. If the
+classification cannot be determined, report the task as incomplete.
