@@ -29,7 +29,7 @@ The commits follow the [Conventional Commits v1.0.0] guidelines.
 
 ### Configure your environment
 
-Chisel documentation is built on top of [Sphinx starter pack] and hosted on
+Chisel documentation is built on top of [Sphinx Stack] and hosted on
 [Read the Docs].
 
 To work on the project, you will need to have Python, `python3.12-venv`, and `make` packages.
@@ -59,7 +59,7 @@ The Makefile in the [docs/](docs/) directory contains many targets. To see all
 possible `make` commands, run `make help`.
 
 To watch, build and serve the document, run `make run`. To learn more, check
-out the [Sphinx starter pack website].
+out the [Sphinx Stack how-to guides].
 
 
 ### Submit a pull request
@@ -129,8 +129,8 @@ To contact the maintainers for any purposes, please use the [Chisel room in Matr
 [Conventional Commits v1.0.0]: https://www.conventionalcommits.org/en/v1.0.0/
 [Diataxis]: https://diataxis.fr/
 [Read the Docs]: https://about.readthedocs.com/
-[Sphinx starter pack website]: https://canonical-starter-pack.readthedocs-hosted.com/dev/how-to/build/
-[Sphinx starter pack]: https://github.com/canonical/sphinx-docs-starter-pack
+[Sphinx Stack how-to guides]: https://documentation.ubuntu.com/sphinx-stack/latest/how-to/
+[Sphinx Stack]: https://github.com/canonical/sphinx-stack
 [Ubuntu Code of Conduct]: https://ubuntu.com/community/ethos/code-of-conduct
 [Open Documentation Academy repository]: https://github.com/canonical/open-documentation-academy/
 [Open Documentation Academy discourse]: https://discourse.ubuntu.com/c/community/open-documentation-academy/166

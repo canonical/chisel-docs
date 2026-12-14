@@ -12,9 +12,8 @@ import textwrap
 # A complete list of built-in Sphinx configuration values:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 #
-# Our starter pack uses the custom Canonical Sphinx extension
-# to keep all documentation based on it consistent and on brand:
-# https://github.com/canonical/canonical-sphinx
+# The Sphinx Stack uses the Ulwazi theme:
+# https://github.com/canonical/ulwazi
 
 
 #######################
@@ -62,6 +61,10 @@ ogp_image = "https://assets.ubuntu.com/v1/cc828679-docs_illustration.svg"
 
 # html_favicon = '_static/favicon.png'
 
+# The theme for the HTML output
+
+html_theme = "ulwazi"
+
 
 # Dictionary of values to pass into the Sphinx context for all pages:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-html_context
@@ -79,8 +82,11 @@ html_context = {
     "matrix": "https://matrix.to/#/#chisel:ubuntu.com",
     # Your documentation GitHub repository URL    #
     "github_url": "https://github.com/canonical/chisel-docs",
-    # Docs branch in the repo; used in links for viewing the source files
-    'repo_default_branch': 'main',
+    # Brand configuration for the leftmost entry in the banner
+    "logo_title": "Canonical",
+    "logo_link_URL": "https://canonical.com",
+    "logo_img_URL": "https://assets.ubuntu.com/v1/82818827-CoF_white.svg",
+  
     # Docs location in the repo; used in links for viewing the source files
     "repo_folder": "/docs/",
     # TODO: To enable or disable the Previous / Next buttons at the bottom of pages
@@ -91,6 +97,12 @@ html_context = {
 
     # Required for feedback button
     'github_issues': 'enabled',
+
+    # Feedback and edit/view links require a valid `github_url`.
+    "feedback": True,
+
+    # Google Tag Manager ID
+    "tag_id": "GTM-KNX3CJC",
 
     # Passes the top-level 'author' value to the theme
     "author": author,
@@ -107,17 +119,6 @@ html_extra_path = []
 if os.getenv("OPENAPI", ""):
     tags.add("openapi")
     html_extra_path.append("how-to/assets/openapi.yaml")
-
-# TODO: To enable the edit button on pages, uncomment and change the link to a
-# public repository on GitHub or Launchpad. Any of the following link domains
-# are accepted:
-# - https://github.com/example-org/example"
-# - https://launchpad.net/example
-# - https://git.launchpad.net/example
-#
-# html_theme_options = {
-# 'source_edit_link': 'https://github.com/canonical/sphinx-docs-starter-pack',
-# }
 
 # Project slug; see https://meta.discourse.org/t/what-is-category-slug/87897
 slug = 'chisel/docs' # Or '<ecosystem>/<product>/docs'
@@ -157,8 +158,6 @@ sitemap_excludes = [
 #######################
 
 html_static_path = ["_static"]
-templates_path = ["_static/_templates"]
-
 
 #############
 # Redirects #
@@ -191,6 +190,10 @@ llms_txt_description = (
 # The base URL for references built by sphinx-markdown-builder.
 if os.environ.get("READTHEDOCS"):
     markdown_http_base = html_baseurl
+
+# Node types with no markdown-builder renderer, already confirmed present in
+# this docs set's content (MyST frontmatter and the ':center:' role).
+llms_txt_suppress_unknown_node_warnings = ("meta", "centered")
 
 ###########################
 # Link checker exceptions #
@@ -230,32 +233,28 @@ myst_enable_extensions = set(
 
 # Custom Sphinx extensions; see
 # https://www.sphinx-doc.org/en/master/usage/extensions/index.html
-
-# NOTE: The canonical_sphinx extension is required for the starter pack.
-
 extensions = [
-    "canonical_sphinx",
+    "ulwazi",
+    "myst_parser",
     "notfound.extension",
     "sphinx_design",
-    "sphinx_reredirects",
     "sphinx_rerediraffe",
-    "sphinx_tabs.tabs",
     "sphinxcontrib.jquery",
     "sphinxext.opengraph",
     "sphinx_config_options",
-    "sphinx_contributor_listing",
-    "sphinx_filtered_toctree",
     "sphinx_llm.txt",
+    "sphinx_modern_pdf_style",
     "sphinx_related_links",
     "sphinx_roles",
     "sphinx_terminal",
-    "sphinx_ubuntu_images",
     "sphinx_youtube_links",
     "sphinxcontrib.cairosvgconverter",
-    "sphinx_last_updated_by_git",
     "sphinx.ext.intersphinx",
     "sphinx_sitemap",
 ]
+
+# Apply modern PDF styling and configuration
+set_modern_pdf_config = True
 
 # Excludes files or directories from processing
 
