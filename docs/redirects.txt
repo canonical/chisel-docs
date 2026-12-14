@@ -11,3 +11,9 @@
 "reference/cmd/info.md" "reference/commands.md"
 "reference/cmd/version.md" "reference/commands.md"
 "reference/cmd/help.md" "reference/commands.md"
+
+# Removed Furo-era template overrides, previously leaked as static .html
+# pages because 'templates_path' was nested inside 'html_static_path'
+"_static/_templates/header.md" "index.md"
+"_static/_templates/footer.md" "index.md"
+"_static/_templates/page.md" "index.md"
