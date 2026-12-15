@@ -60,7 +60,10 @@ the corresponding package tarballs.
 
 Chisel groups and merges all slices per package. Then,
 for every package, it extracts the **specified slices' paths** into
-the provided root file system. Files ownership (UID:GID) is not
+the provided root file system.
+When multiple slices requested share a dependency, Chisel resolves the
+shared dependency and extracts each underlying file once.
+Files ownership (UID:GID) is not
 preserved during this process. The owner of the extracted files
 is the current user.
 
